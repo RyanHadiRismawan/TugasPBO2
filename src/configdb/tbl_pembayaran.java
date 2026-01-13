@@ -9,8 +9,23 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
+import java.io.File;
+import java.util.Set;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.design.JRDesignQuery;
+import net.sf.jasperreports.engine.design.JasperDesign;
+import net.sf.jasperreports.engine.xml.JRXmlLoader;
+import net.sf.jasperreports.view.JasperViewer;
 
 public class tbl_pembayaran {
+    
+    private Connection koneksi;
 
     // Hapus method statis/generated: public static void btnUbah(...)
 
@@ -18,7 +33,7 @@ public class tbl_pembayaran {
     private final String url = "jdbc:mysql://localhost:3306/" + namadb;
     private final String username = "root";
     private final String password = "";
-    private Connection koneksi;
+    
     
     // Variabel untuk menyimpan data sementara
     public String VAR_idpembayaran = null;
@@ -31,25 +46,44 @@ public class tbl_pembayaran {
     public boolean validasi = false;
     
     // Konstruktor koneksi database
-    public tbl_pembayaran(){
-        try {
-            Driver mysqlDriver = new com.mysql.cj.jdbc.Driver();
-            DriverManager.registerDriver(mysqlDriver);
-            koneksi = DriverManager.getConnection(url, username, password);
-            System.out.println("Berhasil terkoneksi ke database.");
-        } catch (SQLException error) {
-            JOptionPane.showMessageDialog(null, "Koneksi gagal: " + error.getMessage());
-        }
+  public tbl_pembayaran() {
+    try {
+        DriverManager.registerDriver(new com.mysql.cj.jdbc.Driver());
+        this.koneksi = DriverManager.getConnection(
+            "jdbc:mysql://localhost:3306/pbo2_2310010286",
+            "root",
+            ""
+        );
+        System.out.println("Koneksi pembayaran berhasil");
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null,
+            "Koneksi database gagal: " + e.getMessage());
     }
+}
+
+
     
     // -------------------------------------------------------------------
     // METHOD UNTUK JCOMBOBOX (GET RESERVASI DATA)
     // -------------------------------------------------------------------
-    public ResultSet getReservasidata() throws SQLException {
-        // Mengambil ID Reservasi dan Nama Tamu (dari tabel tamu)
-        String sql = "SELECT r.id_reservasi, t.nama_tamu FROM tbl_reservasi r JOIN tamu t ON r.id_tamu = t.id_tamu ORDER BY r.id_reservasi";
-        return koneksi.createStatement().executeQuery(sql);
+   public ResultSet getReservasidata() {
+    ResultSet rs = null;
+    try {
+        String sql = 
+            "SELECT r.id_reservasi, t.nama_tamu " +
+            "FROM reservasi r " +
+            "JOIN tamu t ON r.id_tamu = t.id_tamu";
+
+        Statement st = koneksi.createStatement();
+        rs = st.executeQuery(sql);
+
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null,
+            "Gagal mengambil data reservasi: " + e.getMessage());
     }
+    return rs;
+}
+
     
     // -------------------------------------------------------------------
     // METHOD UNTUK JTABLE (GET ALL DATA)
@@ -66,6 +100,73 @@ public class tbl_pembayaran {
         }
         return rs;
     }
+    
+    public ResultSet cariPembayaran(String keyword) {
+    ResultSet rs = null;
+    try {
+        String sql = "SELECT * FROM pembayaran WHERE "
+                   + "id_pembayaran LIKE ? OR "
+                   + "id_reservasi LIKE ? OR "
+                   + "total_bayar LIKE ? OR "
+                   + "tanggal_bayar LIKE ?";
+
+        PreparedStatement ps = koneksi.prepareStatement(sql);
+        String key = "%" + keyword + "%";
+
+        ps.setString(1, key);
+        ps.setString(2, key);
+        ps.setString(3, key);
+        ps.setString(4, key);
+
+        rs = ps.executeQuery();
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null, 
+            "Gagal mencari data pembayaran: " + e.getMessage());
+    }
+    return rs;
+}
+
+    
+   public void tampilDataPembayaran(JTable tblPembayaran, String keyword) {
+    DefaultTableModel model = new DefaultTableModel();
+    model.addColumn("ID Pembayaran");
+    model.addColumn("ID Reservasi");
+    model.addColumn("Total Bayar");
+    model.addColumn("Tanggal Bayar");
+    model.addColumn("Status");
+
+    try {
+        String sql = "SELECT * FROM pembayaran WHERE "
+                   + "id_pembayaran LIKE ? OR "
+                   + "id_reservasi LIKE ? OR "
+                   + "status LIKE ?";
+
+        PreparedStatement ps = koneksi.prepareStatement(sql);
+        ps.setString(1, "%" + keyword + "%");
+        ps.setString(2, "%" + keyword + "%");
+        ps.setString(3, "%" + keyword + "%");
+
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+            model.addRow(new Object[]{
+                rs.getString("id_pembayaran"),
+                rs.getString("id_reservasi"),
+                rs.getInt("total_bayar"),
+                rs.getString("tanggal_bayar"),
+                rs.getString("status")
+            });
+        }
+
+        tblPembayaran.setModel(model);
+
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(null, "Error pencarian: " + e.getMessage());
+    }
+}
+
+      
+
 
     // -------------------------------------------------------------------
     // 1. SIMPAN PEMBAYARAN (CREATE) - Menggunakan SimpanAnggota
@@ -141,7 +242,26 @@ public class tbl_pembayaran {
 
     // NOTE: Method lama yang tumpang tindih sudah dihapus dan digantikan oleh SimpanAnggota/ubahAnggota di atas.
 
-    public void tampilDataPembayaran(JTable tblPembayaran, String cari) {
+   public void cetakLaporan(String fileLaporan, String SQL){
+    try {
+        File file = new File(fileLaporan);
+        JasperDesign jasDes = JRXmlLoader.load(file);
+        JRDesignQuery query = new JRDesignQuery();
+        query.setText(SQL);
+        jasDes.setQuery(query);
+        JasperReport jr = JasperCompileManager.compileReport(jasDes);
+        JasperPrint jp = JasperFillManager.fillReport(jr, null, this.koneksi);
+        JasperViewer.viewReport(jp);
+        
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(null, 
+            "Gagal mencetak laporan pembayaran: " + e.getMessage());
+        e.printStackTrace();
+    }
+}
+
+    public void cetakpembayaran(String srclaporanpembayaranjrxml, String select_id_pembayaran_id_reservasi_total_b) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
+
 }

@@ -16,6 +16,7 @@ import javax.swing.table.DefaultTableModel;
 public class framereservasi extends javax.swing.JFrame {
     private tbl_reservasi tblreservasi;
     private tbl_ttamu tamu;
+    private String keyword;
     /**
      * Creates new form framereservasi
      */
@@ -53,8 +54,8 @@ private void loadComboTamu() {
 
     try {
         // Ambil data dari database
-        configdb.tbl_reservasi reservasi = new configdb.tbl_reservasi();
-        ResultSet rs = reservasi.getDataReservasi();
+        ResultSet rs = tblreservasi.getDataReservasi();
+
 
         // Loop data dan tambahkan ke tabel
         while (rs.next()) {
@@ -104,6 +105,9 @@ private void loadComboTamu() {
         combo1 = new javax.swing.JComboBox<>();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblReservasi = new javax.swing.JTable();
+        txtCari = new javax.swing.JTextField();
+        btnCari = new javax.swing.JButton();
+        btnLaporan = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -161,15 +165,50 @@ private void loadComboTamu() {
         ));
         jScrollPane1.setViewportView(tblReservasi);
 
+        txtCari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtCariKeyPressed(evt);
+            }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtCariKeyReleased(evt);
+            }
+        });
+
+        btnCari.setText("Cari");
+        btnCari.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCariActionPerformed(evt);
+            }
+        });
+
+        btnLaporan.setText("Cetal Laporan");
+        btnLaporan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLaporanActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(btnCari)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, 400, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(36, 36, 36))
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(38, 38, 38)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel2)
+                                .addGap(107, 107, 107)
+                                .addComponent(combo1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(52, 52, 52)
+                                .addComponent(btnTambah))
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addGroup(layout.createSequentialGroup()
@@ -195,17 +234,13 @@ private void loadComboTamu() {
                                 .addGap(53, 53, 53)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(btnUbah)
-                                    .addComponent(btnHapus)))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel2)
-                                .addGap(107, 107, 107)
-                                .addComponent(combo1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(52, 52, 52)
-                                .addComponent(btnTambah))))
+                                    .addComponent(btnHapus))
+                                .addGap(56, 56, 56)
+                                .addComponent(btnLaporan))))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(15, 15, 15)
+                        .addGap(18, 18, 18)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 538, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(22, Short.MAX_VALUE))
+                .addContainerGap(19, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -228,7 +263,8 @@ private void loadComboTamu() {
                     .addComponent(jLabel3)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(txtIdKamar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(btnUbah)))
+                        .addComponent(btnUbah)
+                        .addComponent(btnLaporan)))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(17, 17, 17)
@@ -246,9 +282,13 @@ private void loadComboTamu() {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel6)
                     .addComponent(txtTotalHari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(33, 33, 33)
+                .addGap(32, 32, 32)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCari))
+                .addGap(35, 35, 35)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(110, Short.MAX_VALUE))
+                .addContainerGap(59, Short.MAX_VALUE))
         );
 
         pack();
@@ -368,6 +408,109 @@ private void loadComboTamu() {
     }
     }//GEN-LAST:event_btnHapusActionPerformed
 
+    private void txtCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCariKeyPressed
+        // TODO add your handling code here:
+        keyword = txtCari.getText(); // ⬅️ TANPA String
+
+    if (keyword.isEmpty()) {
+        tampilDataReservasi();
+    } else {
+        tampilDataReservasiCari(keyword);
+    }
+
+    }//GEN-LAST:event_txtCariKeyPressed
+
+    private void btnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariActionPerformed
+        // TODO add your handling code here:
+             try {
+        String keyword = txtCari.getText().trim();
+
+        DefaultTableModel model = new DefaultTableModel();
+        model.addColumn("ID Reservasi");
+        model.addColumn("ID Tamu");
+        model.addColumn("ID Kamar");
+        model.addColumn("Tanggal Check-in");
+        model.addColumn("Tanggal Check-out");
+        model.addColumn("Total Hari");
+
+        ResultSet rs;
+
+        if (keyword.isEmpty()) {
+            rs = tblreservasi.getDataReservasi();
+        } else {
+            rs = tblreservasi.cariReservasi(keyword);
+        }
+
+        while (rs != null && rs.next()) {
+            model.addRow(new Object[]{
+                rs.getString("id_reservasi"),
+                rs.getString("id_tamu"),
+                rs.getString("id_kamar"),
+                rs.getString("tanggal_checkin"),
+                rs.getString("tanggal_checkout"),
+                rs.getInt("total_hari")
+            });
+        }
+
+        tblReservasi.setModel(model);
+
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this,
+            "Gagal mencari data reservasi: " + e.getMessage());
+        e.printStackTrace();
+    }
+}                                  
+    
+
+
+        
+    private void tampilDataReservasiCari(String keyword) {
+    DefaultTableModel model = new DefaultTableModel();
+    model.addColumn("ID Reservasi");
+    model.addColumn("ID Tamu");
+    model.addColumn("ID Kamar");
+    model.addColumn("Tanggal Check-in");
+    model.addColumn("Tanggal Check-out");
+    model.addColumn("Total Hari");
+
+    try {
+        ResultSet rs = tblreservasi.getDataReservasi();
+
+
+        while (rs.next()) {
+            model.addRow(new Object[]{
+                rs.getString("id_reservasi"),
+                rs.getString("id_tamu"),
+                rs.getString("id_kamar"),
+                rs.getString("tanggal_checkin"),
+                rs.getString("tanggal_checkout"),
+                rs.getInt("total_hari")
+            });
+        }
+
+        tblReservasi.setModel(model);
+
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this,
+            "Gagal mencari data reservasi: " + e.getMessage());
+    }
+
+        
+    }//GEN-LAST:event_btnCariActionPerformed
+
+    private void txtCariKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCariKeyReleased
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtCariKeyReleased
+
+    private void btnLaporanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLaporanActionPerformed
+        // TODO add your handling code here:
+        tblreservasi.cetakLaporan(
+    "src/laporan/laporanReservasi.jrxml",
+    "SELECT * FROM reservasi"
+);
+
+    }//GEN-LAST:event_btnLaporanActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -404,7 +547,9 @@ private void loadComboTamu() {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCari;
     private javax.swing.JButton btnHapus;
+    private javax.swing.JButton btnLaporan;
     private javax.swing.JButton btnTambah;
     private javax.swing.JButton btnUbah;
     private javax.swing.JComboBox<String> combo1;
@@ -416,10 +561,12 @@ private void loadComboTamu() {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tblReservasi;
+    private javax.swing.JTextField txtCari;
     private javax.swing.JTextField txtIdKamar;
     private javax.swing.JTextField txtIdReservasi;
     private javax.swing.JTextField txtTglCheckin;
     private javax.swing.JTextField txtTglCheckout;
     private javax.swing.JTextField txtTotalHari;
     // End of variables declaration//GEN-END:variables
+
 }

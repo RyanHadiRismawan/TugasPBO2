@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="adfd1aab-a411-4624-b54c-d057ac8600c5">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[select * from reservasi;]]>
+	</queryString>
+	<field name="id_reservasi" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id_tamu" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id_kamar" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tanggal_checkin" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tanggal_checkout" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="total_hari" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="53" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="100" height="20" uuid="db6db32c-831d-4a53-b2e7-d25e2566583a"/>
+				<text><![CDATA[id_reservasi]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="100" y="0" width="63" height="20" uuid="ab3e6b7c-7d11-4807-b664-a531ef3e8be4"/>
+				<text><![CDATA[id_tamu]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="163" y="0" width="100" height="20" uuid="cb728939-d94c-4bf4-be7b-3b991563c821"/>
+				<text><![CDATA[id_kamar]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="263" y="0" width="100" height="20" uuid="bdfd003f-dd72-409b-9588-f4019f7ea82a"/>
+				<text><![CDATA[tanggal_checkin]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="368" y="0" width="97" height="20" uuid="bc08c078-1436-4bc5-8ba9-1e7cc6a99bee"/>
+				<text><![CDATA[tanggal_checkout]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="465" y="0" width="100" height="20" uuid="63e51a3b-f447-4036-9182-5e8d6797315e"/>
+				<text><![CDATA[total_hari]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="46" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="100" height="20" uuid="d96f7134-6373-4e54-830e-5cdab04fb820"/>
+				<textFieldExpression><![CDATA[$F{id_reservasi}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="100" y="0" width="63" height="20" uuid="40409e32-6359-427a-b49a-0facf8a83c58"/>
+				<textFieldExpression><![CDATA[$F{id_tamu}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="163" y="0" width="100" height="20" uuid="0aa960be-5d7a-4c77-ab61-22d7d35f8d80"/>
+				<textFieldExpression><![CDATA[$F{id_kamar}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="263" y="0" width="100" height="20" uuid="27afc502-c926-4d94-99df-540017df31cd"/>
+				<textFieldExpression><![CDATA[$F{tanggal_checkin}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="368" y="0" width="97" height="20" uuid="1091553b-a634-477b-be70-a70ba9cc5701"/>
+				<textFieldExpression><![CDATA[$F{tanggal_checkout}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="465" y="0" width="100" height="20" uuid="62a8b8ae-2000-4be3-a31b-e063a8d0d97e"/>
+				<textFieldExpression><![CDATA[$F{total_hari}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

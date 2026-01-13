@@ -11,6 +11,18 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
+import java.io.File;
+import java.util.Set;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.design.JRDesignQuery;
+import net.sf.jasperreports.engine.design.JasperDesign;
+import net.sf.jasperreports.engine.xml.JRXmlLoader;
+import net.sf.jasperreports.view.JasperViewer;
 /**
  *
  * @author USER
@@ -28,15 +40,18 @@ public class tbl_ttamu {
     public boolean validasi = false;
     
     public tbl_ttamu() {
-        try {
-            Driver mysqlDriver = new com.mysql.cj.jdbc.Driver();
-            DriverManager.registerDriver(mysqlDriver);
-            koneksi = DriverManager.getConnection(url, username, password);
-            System.out.println("Berhasil terkoneksi ke database " + namadb);
-        } catch (SQLException error) {
-            JOptionPane.showMessageDialog(null, error.getMessage());
-        }
+    try {
+        DriverManager.registerDriver(new com.mysql.cj.jdbc.Driver());
+        this.koneksi = DriverManager.getConnection(
+            "jdbc:mysql://localhost:3306/pbo2_2310010286",
+            "root",
+            ""
+        );
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null, e.getMessage());
     }
+}
+
     
     public void SimpanTamu(String idTamu, String nama, String noHp, String alamat) {
         try {
@@ -93,6 +108,31 @@ public class tbl_ttamu {
         }
     }
     
+    public ResultSet cariTamu(String keyword) {
+    ResultSet rs = null;
+    try {
+        String sql = "SELECT * FROM tamu WHERE "
+                   + "id_tamu LIKE ? OR "
+                   + "nama_tamu LIKE ? OR "
+                   + "no_hp LIKE ? OR "
+                   + "alamat LIKE ?";
+
+        PreparedStatement ps = koneksi.prepareStatement(sql);
+        String key = "%" + keyword + "%";
+
+        ps.setString(1, key);
+        ps.setString(2, key);
+        ps.setString(3, key);
+        ps.setString(4, key);
+
+        rs = ps.executeQuery();
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null, "Gagal mencari data tamu: " + e.getMessage());
+    }
+    return rs;
+}
+
+    
     public ResultSet getDataTamu() {
     ResultSet rs = null;
     try {
@@ -104,4 +144,20 @@ public class tbl_ttamu {
     }
         return rs;
     }
+    
+    public void cetakLaporan(String fileLaporan, String SQL){
+        try {
+            File file = new File(fileLaporan);
+            JasperDesign jasDes = JRXmlLoader.load(file);
+            JRDesignQuery query = new JRDesignQuery();
+            query.setText(SQL);
+            jasDes.setQuery(query);
+            JasperReport jr = JasperCompileManager.compileReport(jasDes);
+            JasperPrint jp = JasperFillManager.fillReport(jr, null, this.koneksi);
+            JasperViewer.viewReport(jp);
+            
+        } catch (Exception e) {
+        }
+    }
 }
+

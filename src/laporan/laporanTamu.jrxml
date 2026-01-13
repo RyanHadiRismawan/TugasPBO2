@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="85149e27-b164-43c3-8f40-4226362cdd80">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[select * from tamu;]]>
+	</queryString>
+	<field name="id_tamu" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nama_tamu" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="alamat" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="no_hp" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<group name="id_tamu">
+		<groupExpression><![CDATA[$F{id_tamu}]]></groupExpression>
+	</group>
+	<group name="nama_tamu">
+		<groupExpression><![CDATA[$F{nama_tamu}]]></groupExpression>
+	</group>
+	<group name="alamat">
+		<groupExpression><![CDATA[$F{alamat}]]></groupExpression>
+	</group>
+	<group name="no_hp">
+		<groupExpression><![CDATA[$F{no_hp}]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="48" splitType="Stretch">
+			<staticText>
+				<reportElement x="22" y="2" width="100" height="20" uuid="015106b8-76c2-45f7-af4d-5b0f532985fb"/>
+				<text><![CDATA[id_tamu]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="169" y="2" width="100" height="20" uuid="983e5c82-3200-4db6-b5c4-ec92283a6215"/>
+				<text><![CDATA[nama_tamu]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="316" y="2" width="100" height="20" uuid="52300de4-6f3c-47be-8b8a-8cfee4a75f6d"/>
+				<text><![CDATA[alamat]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="471" y="2" width="100" height="20" uuid="a114f96a-797a-4f2a-98c6-bf41abbb483b"/>
+				<text><![CDATA[no_hp]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="41" splitType="Stretch">
+			<textField>
+				<reportElement x="22" y="10" width="100" height="20" uuid="cb46d04a-9a9f-4b6f-bb5e-9a87ac0f36a3"/>
+				<textFieldExpression><![CDATA[$F{id_tamu}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="169" y="18" width="100" height="20" uuid="4ab6044b-4703-4bf5-9a60-ae515e3a3253"/>
+				<textFieldExpression><![CDATA[$F{nama_tamu}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="316" y="15" width="100" height="20" uuid="801f2349-c76f-40eb-9b99-e977f1d39dd1"/>
+				<textFieldExpression><![CDATA[$F{alamat}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="471" y="20" width="100" height="20" uuid="1ab60d1f-5b6e-4568-ba3f-68389a9c8a55"/>
+				<textFieldExpression><![CDATA[$F{no_hp}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

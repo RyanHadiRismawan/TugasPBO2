@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e299e1d3-6904-44d7-a499-84dbe4edf9cf">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[select * from kamar;]]>
+	</queryString>
+	<field name="id_kamar" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tipe_kamar" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="harga_per_malam" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="status" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<group name="id_kamar">
+		<groupExpression><![CDATA[$F{id_kamar}]]></groupExpression>
+	</group>
+	<group name="tipe_kamar">
+		<groupExpression><![CDATA[$F{tipe_kamar}]]></groupExpression>
+	</group>
+	<group name="harga_per_malam">
+		<groupExpression><![CDATA[$F{harga_per_malam}]]></groupExpression>
+	</group>
+	<group name="status">
+		<groupExpression><![CDATA[$F{status}]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="52" splitType="Stretch">
+			<staticText>
+				<reportElement x="31" y="2" width="100" height="20" uuid="7961a432-7a72-4595-b18f-f6e532ce32b0"/>
+				<text><![CDATA[id_kamar]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="152" y="2" width="100" height="20" uuid="8f31e45f-a0c3-4949-be81-9dacb2da39fa"/>
+				<text><![CDATA[tipe_kamar]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="279" y="2" width="100" height="20" uuid="8ded2cb1-acab-4cd6-93df-cca3e7363399"/>
+				<text><![CDATA[harga_per_malam]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="419" y="2" width="100" height="20" uuid="61cc1fdb-5a5f-4beb-a201-78356d976eb6"/>
+				<text><![CDATA[status]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="50" splitType="Stretch">
+			<textField>
+				<reportElement x="31" y="12" width="100" height="20" uuid="ba752e36-db6c-4836-92df-d197386df335"/>
+				<textFieldExpression><![CDATA[$F{id_kamar}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="152" y="12" width="100" height="20" uuid="223cd5a1-9040-47b4-821f-9e099371f9d3"/>
+				<textFieldExpression><![CDATA[$F{tipe_kamar}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="279" y="12" width="100" height="20" uuid="9ade3ff9-5ba2-40df-b51d-36826bfc4543"/>
+				<textFieldExpression><![CDATA[$F{harga_per_malam}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="419" y="12" width="100" height="20" uuid="d5bec31b-cdca-4046-a1be-072441b76592"/>
+				<textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>
